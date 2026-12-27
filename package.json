@@ -1,6 +1,6 @@
 {
   "name": "dsh-oneclick-restart",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "type": "module",
   "description": "DSH 设置页「重启」分区：检测运行中对话 + 二次确认 + 可观测、可诊断的一键重启（Host/桌面应用）",
   "main": "lib/index.js",
@@ -22,9 +22,12 @@
   },
   "engines": {
     "node": ">=22",
-    "dsh": "^0.3.0-rc.1"
+    "dsh": "^0.4.0-rc.1"
   },
   "license": "MIT",
+  "scripts": {
+    "test": "node scripts/smoke.mjs"
+  },
   "author": "fyb0603-bit",
   "repository": {
     "type": "git",
@@ -44,6 +47,7 @@
   ],
   "files": [
     "lib",
+    "scripts",
     "dsh.bundle.yml",
     "README.md",
     "LICENSE"

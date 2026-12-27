@@ -1,10 +1,16 @@
-# dsh-oneclick-restart · v0.2.1
+# dsh-oneclick-restart · v0.2.2
 
 DSH 设置页「重启」分区：**检测运行中对话 → 二次确认 → 一键重启 Host / 桌面应用 → 观察新实例上线**。
 
 仓库：https://github.com/fyb0603-bit/dsh-oneclick-restart · 许可：MIT
 
-适用版本：DSH Desktop `0.3.0-rc.4`（引擎声明 `^0.3.0-rc.1`）。纯本地插件，无数据库、无外部服务、无额外 npm 依赖。
+适用版本：DSH Desktop `0.4.0-rc.1`（引擎声明 `^0.4.0-rc.1`；v0.2.1 曾适配 `0.3.0-rc.4`）。纯本地插件，无数据库、无外部服务、无额外 npm 依赖。
+
+## v0.2.2 适配（DSH 0.4.0-rc.1）
+
+- 核对 0.4.0-rc.1 的 `webServer.register`、Web 路由认证（默认 `required` + owner Peer）、`agents.list()` / `Agent.status`、`settings.section` 槽位契约，均与现有实现兼容，宿主与客户端逻辑无需改动。
+- 引擎声明更新为 `^0.4.0-rc.1`；新增 `scripts/smoke.mjs`（`npm test` / `node scripts/smoke.mjs`）覆盖三条路由的注册、同源/跨站校验、CSRF token、`confirm`、运行中对话确认、fail-closed 以及客户端 `settings.section` 注册，全部在桩环境中运行，不触发真实计划任务。
+- 运行中验证：`GET /oneclick-restart/status`、`/token` 由默认认证层保护（未携桌面/浏览器凭据时为 401，旧版未注册时为 404）；完整 UI 读取需在 DSH 页面内验证。
 
 ## v0.2.1 修复（桌面端“拒绝跨站读取重启状态”）
 
@@ -115,7 +121,7 @@ v0.2.0 把桌面转发误判为跨站；v0.2.1 在保留普通浏览器严格同
 
 1. `~/.dsh/profiles/desktop/package.json` 已注册 `dependencies["dsh-oneclick-restart"] = "link:<你的用户目录>/.dsh/plugins/dsh-oneclick-restart"`，并在 `dsh.profile.bundles` 中包含 `dsh-oneclick-restart`；`node_modules/dsh-oneclick-restart` 为指向本目录的 junction。
 2. 文件更新后需要让 DSH 重新加载一次：完整退出并启动 DSH Desktop，或从托盘退出后重开。运行中的进程仍持有旧版代码，不会热替换出卡片新界面。
-3. 生效后打开 设置 → 重启，应看到新卡片；诊断区显示 `插件版本 v0.2.1`，且不再出现“拒绝跨站读取重启状态”。若仍显示旧版本号，说明宿主进程未重新加载。
+3. 生效后打开 设置 → 重启，应看到新卡片；诊断区显示 `插件版本 v0.2.2`，且不再出现“拒绝跨站读取重启状态”。若仍显示旧版本号，说明宿主进程未重新加载（可在插件管理里禁用再启用该 bundle 触发宿主重载）。
 
 ## 验证记录（2026-12-19）
 
